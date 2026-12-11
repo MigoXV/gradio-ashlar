@@ -21,6 +21,10 @@ gradio-ashlar = "gradio_ashlar.commands.app:app"
 [tool.poetry]
 packages = [{include = "gradio_ashlar", from = "src"}]
 include = [
+    {path = "assets/light-1280.png", format = "sdist"},
+    {path = "frontend/*.mjs", format = "sdist"},
+    {path = "frontend/*.json", format = "sdist"},
+    {path = "frontend/*.jsx", format = "sdist"},
     {path = "tests/*.py", format = "sdist"},
 ]
 

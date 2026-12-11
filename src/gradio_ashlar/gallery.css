@@ -1,0 +1,105 @@
+.gradio-container ashlar-mina-header { display: block; }
+.gradio-container ashlar-mina-header .mi-topbar-inner { padding-inline: 0; }
+.gradio-container .ashlar-title h1 { margin: 8px 0 4px; font-size: 30px; font-weight: 600; }
+.gradio-container .ashlar-title p { color: var(--ashlar-muted); font-size: 13px; }
+.gradio-container .ashlar-section h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ashlar-line);
+  font-size: 17px;
+}
+.gradio-container .ashlar-conversation { align-items: flex-start; gap: 40px; }
+.gradio-container .ashlar-session { order: -1; }
+.gradio-container .ashlar-session > button, .gradio-container .ashlar-history #retry { align-self: flex-start; flex-grow: 0; }
+.gradio-container .ashlar-status p { font-size: 13px; color: var(--ashlar-muted); }
+.gradio-container .ashlar-chat, .gradio-container .ashlar-chat .bubble-wrap { background: var(--ashlar-bg); }
+.gradio-container .ashlar-composer { overflow: visible; }
+.gradio-container:has(.ashlar-header) .ashlar-swatch {
+  background: var(--ashlar-selected); color: var(--ashlar-ink);
+  border-left: 1px solid var(--ashlar-strong); padding: 12px 16px;
+}
+.gradio-container .ashlar-canvas { width: 100%; max-width: 400px; height: 100px; }
+.gradio-container .ashlar-table { max-width: 100%; min-width: 0; }
+.gradio-container:has(.ashlar-header) { max-width: 100% !important; padding: 0 clamp(18px, calc(4.5vw - 13px), 40px) 32px !important; }
+@media (max-width: 700px) {
+  .ashlar-title h1 { font-size: 25px; }
+  .ashlar-conversation { flex-direction: column; gap: 24px; }
+  .ashlar-conversation > div { width: 100%; }
+  .ashlar-session { order: 0; }
+}
+/* The standalone gallery already provides its own page gutters. */
+.gradio-container:has(.ashlar-header) > .main,
+.gradio-container .ashlar-header .html-container { padding: 0; }
+.gradio-container #exhibits > .tab-wrapper { margin-bottom: 6px; }
+.gradio-container #exhibits > .tab-wrapper .tab-container::after { display: none; }
+.gradio-container .ashlar-session > button, .gradio-container .ashlar-history #retry { width: auto; min-width: 0; }
+.gradio-container .ashlar-chat .message-row .role::before {
+  display: block; color: var(--ashlar-muted); font-size: 12px; font-weight: 500; margin-bottom: 6px;
+}
+.gradio-container .ashlar-chat .user-row .role::before { content: "你"; color: var(--ashlar-ink); }
+.gradio-container .ashlar-chat .bot-row .role::before { content: "助手"; }
+.gradio-container .ashlar-chat .message-row .role { min-width: 0; display: block; }
+.gradio-container .ashlar-status p::before { content: "●"; padding-right: 6px; }
+.gradio-container .ashlar-status [data-state="排队中"]::before { color: var(--ashlar-warn); }
+.gradio-container .ashlar-status [data-state="正在生成"]::before { color: var(--ashlar-focus); }
+.gradio-container .ashlar-status [data-state="已完成"]::before { color: var(--ashlar-ok); }
+.gradio-container .ashlar-status [data-state="生成失败"]::before { color: var(--ashlar-error); }
+
+.gradio-container .ashlar-catalog input[type="search"] {
+  display: block;
+  width: min(100%, 32rem);
+  margin: 6px 0 20px;
+  padding: 8px 12px;
+  background: var(--ashlar-surface);
+  color: var(--ashlar-ink);
+  border: 1px solid var(--ashlar-line);
+  border-radius: 6px;
+}
+.gradio-container .ashlar-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 20px 32px;
+}
+.gradio-container .ashlar-catalog-grid section { border-top: 1px solid var(--ashlar-line); padding-block: 10px; }
+.gradio-container .ashlar-catalog-grid h2 { font-size: 17px; }
+.gradio-container .ashlar-catalog-grid ul { list-style: none; padding: 0; margin: 8px 0 0; }
+.gradio-container .ashlar-catalog-grid li { padding: 3px 0; overflow-wrap: anywhere; }
+.gradio-container .ashlar-catalog-grid small { color: var(--ashlar-muted); }
+
+.gradio-container #exhibits [id^="gr-"] h2 { font-size: 15px; margin-top: 12px; }
+
+.gradio-container:has(.ashlar-header):not(:has(.ashlar-show-navbar)) > .nav-holder { display: none; }
+
+.gradio-container [data-categories] .ashlar-catalog-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+}
+.gradio-container .ashlar-catalog a.ashlar-category {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid var(--ashlar-line);
+  border-radius: 8px;
+  background: var(--ashlar-bg);
+  color: var(--ashlar-ink);
+  text-decoration: none;
+}
+.gradio-container .ashlar-catalog a.ashlar-category:hover { border-color: var(--ashlar-strong); }
+.gradio-container .ashlar-category strong { display: block; font-size: 16px; }
+.gradio-container .ashlar-category small { display: block; margin-top: 4px; font-size: 13px; }
+.gradio-container .ashlar-category-icon {
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  color: var(--ashlar-muted);
+  font-size: 20px;
+}
+.gradio-container .ashlar-category-arrow { color: var(--ashlar-muted); }
+
+/* These Markdown blocks contain headings, so their glyphs can extend past the line box. */
+.gradio-container:has(.ashlar-header) .block.ashlar-title,
+.gradio-container:has(.ashlar-header) .block[id^="gr-"]:has(.md h2) {
+  overflow: visible !important;
+}

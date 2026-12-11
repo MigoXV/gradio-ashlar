@@ -83,6 +83,18 @@ class Ashlar(themes.Base):
             button_large_radius="6px", shadow_drop="none", shadow_drop_lg="none",
         )
 
+    def _get_theme_css(self) -> str:
+        """Serve the component styles through Gradio's theme stylesheet."""
+        scope = ".gradio-container"
+        assets = files("gradio_ashlar")
+        return "\n".join((
+            super()._get_theme_css(),
+            _variables(scope, VALLUM),
+            _variables(f".dark {scope}, {scope}.dark", ABYSSUS),
+            assets.joinpath("components.css").read_text(encoding="utf-8"),
+            assets.joinpath("_mina", "native.css").read_text(encoding="utf-8"),
+        ))
+
 
 class LaunchOptions(TypedDict):
     theme: Ashlar
@@ -101,11 +113,5 @@ def _variables(selector: str, palette: Palette) -> str:
 
 
 def ashlar_launch_options() -> LaunchOptions:
-    """Arguments for Blocks.launch(), including styles loaded from the installed wheel."""
-    scope = ".gradio-container"
-    css = "\n".join((
-        _variables(scope, VALLUM),
-        _variables(f".dark {scope}, {scope}.dark", ABYSSUS),
-        files("gradio_ashlar").joinpath("components.css").read_text(encoding="utf-8"),
-    ))
-    return {"theme": Ashlar(), "css": css}
+    """Compatibility helper for callers that append their own launch CSS."""
+    return {"theme": Ashlar(), "css": ""}
