@@ -1,0 +1,36 @@
+{
+  "schema_version": "2",
+  "name": "文本长度",
+  "references": [
+    {
+      "id": "source", "role": "reference", "label": "Text", "asset_type": "text",
+      "inputs": [{"id": "in", "label": "Text", "type": "text"}],
+      "outputs": [{"id": "out", "label": "Text", "type": "text"}],
+      "data": {"out": "Ashlar for Gradio"}
+    }
+  ],
+  "operators": [
+    {
+      "id": "normalize", "role": "operator", "kind": "fn", "fn": "strip_spaces", "label": "合并空白",
+      "inputs": [{"id": "text", "type": "text", "label": "Text", "required": true}],
+      "outputs": [{"id": "out", "type": "text", "label": "Text"}], "data": {}
+    },
+    {
+      "id": "count", "role": "operator", "kind": "fn", "fn": "count_chars", "label": "统计字符",
+      "inputs": [{"id": "text", "type": "text", "label": "Text", "required": true}],
+      "outputs": [{"id": "out", "type": "number", "label": "Length"}], "data": {}
+    }
+  ],
+  "subjects": [
+    {
+      "id": "result", "role": "subject", "label": "Length", "asset_type": "number",
+      "inputs": [{"id": "in", "label": "Length", "type": "number"}],
+      "outputs": [{"id": "out", "label": "Length", "type": "number"}], "data": {}
+    }
+  ],
+  "edges": [
+    {"id": "e1", "from_node_id": "source", "from_port_id": "out", "to_node_id": "normalize", "to_port_id": "text", "type": "text"},
+    {"id": "e2", "from_node_id": "normalize", "from_port_id": "out", "to_node_id": "count", "to_port_id": "text", "type": "text"},
+    {"id": "e3", "from_node_id": "count", "from_port_id": "out", "to_node_id": "result", "to_port_id": "in", "type": "number"}
+  ]
+}

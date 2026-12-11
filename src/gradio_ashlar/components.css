@@ -1,0 +1,113 @@
+/* Native control behavior and keyboard targets remain owned by Gradio. */
+.gradio-container .ashlar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  background: var(--ashlar-bg);
+  color: var(--ashlar-ink);
+  border: 0;
+  font-size: 17px;
+}
+.gradio-container .ashlar-header nav { display: flex; gap: 14px; font-size: 13px; }
+.gradio-container .ashlar-header a { color: var(--ashlar-muted); }
+.gradio-container .ashlar-header a:hover { color: var(--ashlar-ink); }
+.gradio-container :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ashlar-focus);
+  outline-offset: 2px;
+}
+.gradio-container ::selection { color: var(--ashlar-ink); background: var(--ashlar-selected); }
+.gradio-container button:is(.primary, .secondary, .stop) { min-height: 36px; }
+.gradio-container .ashlar-title h1 { margin: 8px 0 4px; font-size: 30px; font-weight: 600; }
+.gradio-container .ashlar-title p { color: var(--ashlar-muted); font-size: 13px; }
+.gradio-container .ashlar-section h2 {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ashlar-line);
+  font-size: 17px;
+}
+.gradio-container .ashlar-conversation { align-items: flex-start; gap: 40px; }
+.gradio-container .ashlar-session { order: -1; }
+.gradio-container .ashlar-session > button, .gradio-container .ashlar-history #retry { align-self: flex-start; flex-grow: 0; }
+.gradio-container .ashlar-status p { font-size: 13px; color: var(--ashlar-muted); }
+.gradio-container .ashlar-chat, .gradio-container .ashlar-chat .bubble-wrap { background: var(--ashlar-bg); }
+.gradio-container .message-wrap { gap: 8px; min-width: 0; }
+.gradio-container .message {
+  min-width: 0;
+  border-radius: 6px;
+  color: var(--ashlar-ink);
+  overflow-wrap: anywhere;
+}
+.gradio-container .message.user { background: var(--ashlar-selected); }
+.gradio-container .message.bot { background: var(--ashlar-surface); }
+.gradio-container .message :is(p, a, li), .gradio-container .text-column { overflow-wrap: anywhere; }
+.gradio-container .message :is(pre, table) { max-width: 100%; overflow-x: auto; }
+.gradio-container .dialogue-line { border-color: var(--ashlar-line); }
+.gradio-container .text-column { min-width: 0; }
+.gradio-container .ashlar-composer { overflow: visible; }
+.gradio-container .ashlar-swatch {
+  background: var(--ashlar-selected); color: var(--ashlar-ink);
+  border-left: 3px solid var(--ashlar-accent); padding: 12px 16px;
+}
+.gradio-container .ashlar-canvas { width: 100%; max-width: 400px; height: 100px; }
+.gradio-container .ashlar-table { max-width: 100%; min-width: 0; }
+.gradio-container:has(.ashlar-header) { max-width: 1280px !important; padding: 0 clamp(18px, calc(4.5vw - 13px), 40px) 32px !important; }
+@media (max-width: 700px) {
+  .ashlar-header { font-size: 15px; }
+  .ashlar-title h1 { font-size: 25px; }
+  .ashlar-conversation { flex-direction: column; gap: 24px; }
+  .ashlar-conversation > div { width: 100%; }
+  .ashlar-session { order: 0; }
+  .dialogue-container .dialogue-line { flex-wrap: wrap; }
+}
+/* The standalone gallery already provides its own page gutters. */
+.gradio-container:has(.ashlar-header) > .main,
+.gradio-container .html-container:has(> .prose > .ashlar-header) { padding: 0; }
+.gradio-container #exhibits > .tab-wrapper { margin-bottom: 6px; }
+.gradio-container #exhibits > .tab-wrapper .tab-container::after { display: none; }
+.gradio-container .ashlar-session > button, .gradio-container .ashlar-history #retry { width: auto; min-width: 0; }
+.gradio-container .panel-wrap .message-row.panel {
+  border: 0; border-radius: 6px; padding: 10px 12px;
+}
+.gradio-container .panel-wrap .user-row.panel { background: var(--ashlar-selected); }
+.gradio-container .panel-wrap .bot-row.panel { background: var(--ashlar-surface); }
+.gradio-container .panel-wrap .message-row .message {
+  margin: 0; padding: 0; max-width: 100%; background: transparent;
+}
+.gradio-container .ashlar-chat .message-row .role::before {
+  display: block; color: var(--ashlar-accent); font-size: 12px; font-weight: 500; margin-bottom: 6px;
+}
+.gradio-container .ashlar-chat .user-row .role::before { content: "你"; color: var(--ashlar-ink); }
+.gradio-container .ashlar-chat .bot-row .role::before { content: "助手"; }
+.gradio-container .ashlar-chat .message-row .role { min-width: 0; display: block; }
+.gradio-container .multimodal-textbox .input-wrapper {
+  background: var(--ashlar-surface); border: 1px solid var(--ashlar-line); border-radius: 6px;
+}
+.gradio-container .multimodal-textbox .input-wrapper:focus-within { border-color: var(--ashlar-focus); }
+.gradio-container .multimodal-textbox .input-row :is(.submit-button,.stop-button) {
+  background: var(--ashlar-action); color: var(--ashlar-on-action); flex: none;
+}
+.gradio-container .multimodal-textbox .input-row .padded-button {
+  width: auto; min-width: 36px; white-space: nowrap; padding-inline: 12px;
+}
+.gradio-container .toast-body.toast-body.error { --toast-color: var(--ashlar-error); }
+.gradio-container .toast-body.toast-body.warning { --toast-color: var(--ashlar-warn); }
+.gradio-container .toast-body.toast-body.success { --toast-color: var(--ashlar-ok); }
+.gradio-container .toast-body.toast-body.info { --toast-color: var(--ashlar-focus); }
+.gradio-container .ashlar-status p::before { content: "●"; padding-right: 6px; }
+.gradio-container .nav-holder { background: var(--ashlar-bg); border-bottom: 0; }
+.gradio-container .dialogue-line:has(.text-column textarea:disabled) {
+  padding: 8px 12px; background: var(--speaker-bg-color, var(--ashlar-surface)); border-radius: 6px;
+}
+.gradio-container .dialogue-line :is(.text-column, .speaker-column) textarea:disabled {
+  background: transparent; color: var(--ashlar-ink); border-color: transparent;
+}
+.gradio-container .dialogue-line .text-column textarea:focus-visible {
+  border-color: var(--ashlar-focus); box-shadow: 0 0 0 1px var(--ashlar-focus);
+}
+
+.gradio-container .ashlar-status [data-state="排队中"]::before { color: var(--ashlar-warn); }
+.gradio-container .ashlar-status [data-state="正在生成"]::before { color: var(--ashlar-focus); }
+.gradio-container .ashlar-status [data-state="已完成"]::before { color: var(--ashlar-ok); }
+.gradio-container .ashlar-status [data-state="生成失败"]::before { color: var(--ashlar-error); }

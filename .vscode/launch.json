@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Ashlar for Gradio",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "gradio_ashlar.commands.app",
+      "envFile": "${workspaceFolder}/.env"
+    }
+  ]
+}

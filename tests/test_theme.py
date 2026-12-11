@@ -1,0 +1,21 @@
+from importlib.metadata import version
+
+import gradio as gr
+
+from gradio_ashlar import ABYSSUS, VALLUM, Ashlar, ashlar_launch_options
+
+
+def test_native_theme_and_packaged_css():
+    assert version("gradio") == "6.33.0"
+    options = ashlar_launch_options()
+    theme = options["theme"]
+    assert isinstance(theme, Ashlar)
+    assert isinstance(theme, gr.themes.Base)
+    assert theme.body_background_fill == VALLUM.bg
+    assert theme.body_background_fill_dark == ABYSSUS.bg
+    assert theme.button_primary_text_color == VALLUM.on_action
+    assert theme.button_primary_text_color_dark == ABYSSUS.on_action
+    assert theme.button_primary_background_fill == VALLUM.action
+    assert theme.button_primary_background_fill_dark == ABYSSUS.action
+    assert ".gradio-container" in options["css"]
+    assert ashlar_launch_options()["theme"] is not theme

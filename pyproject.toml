@@ -1,0 +1,38 @@
+[project]
+name = "gradio-ashlar"
+version = "0.1.0"
+description = "Ashlar for Gradio — Vallum and Abyssus themes for native Gradio components."
+authors = [
+    {name = "migo",email = "1695587905@qq.com"}
+]
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "gradio==6.33.0",
+    "typer>=0.12,<1",
+]
+
+[project.optional-dependencies]
+gallery = ["matplotlib>=3.8,<4"]
+
+[project.scripts]
+gradio-ashlar = "gradio_ashlar.commands.app:app"
+
+[tool.poetry]
+packages = [{include = "gradio_ashlar", from = "src"}]
+include = [
+    {path = "tests/*.py", format = "sdist"},
+]
+
+[tool.poetry.group.test.dependencies]
+pytest = ">=8,<10"
+playwright = "1.57.0"
+
+[[tool.poetry.source]]
+name = "tsinghua"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple/"
+priority = "supplemental"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
