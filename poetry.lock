@@ -3375,4 +3375,4 @@ gallery = ["matplotlib"]
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.13"
-content-hash = "9633465441842cbd4ea2840f7be409108b9dccfc5d95132cdd9b537777bad66c"
+content-hash = "c68fb14cd398596058a3281f5d1e7b81b962db5c3fda9b34660805de7ecf91cd"

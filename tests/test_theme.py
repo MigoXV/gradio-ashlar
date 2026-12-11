@@ -1,12 +1,13 @@
 from importlib.metadata import version
 
 import gradio as gr
+from packaging.specifiers import SpecifierSet
 
 from gradio_ashlar import ABYSSUS, VALLUM, Ashlar, ashlar_launch_options
 
 
 def test_native_theme_and_packaged_css():
-    assert version("gradio") == "6.33.0"
+    assert version("gradio") in SpecifierSet(">=6.21.0,<7")
     options = ashlar_launch_options()
     theme = options["theme"]
     assert isinstance(theme, Ashlar)

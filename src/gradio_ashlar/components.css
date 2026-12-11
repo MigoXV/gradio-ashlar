@@ -126,11 +126,11 @@ html:has(.gradio-container),
   .gradio-container :where(*) { scrollbar-color: auto; }
 }
 
-.gradio-container .progress-bar-wrap[role="progressbar"],
-.gradio-container .progress-bar-wrap[role="progressbar"] > .progress-bar {
+.gradio-container .progress-bar-wrap,
+.gradio-container .progress-bar-wrap > .progress-bar {
   border-radius: 999px;
 }
-.gradio-container .progress-bar-wrap[role="progressbar"] { overflow: hidden; }
+.gradio-container .progress-bar-wrap { overflow: hidden; }
 
 /* Mina's active tab underline adapted to the native Gradio tab button. */
 .gradio-container [role="tablist"] > button[role="tab"] {

@@ -191,8 +191,9 @@ def chart_panel(demo: gr.Blocks):
         return signal_plot(palette), *(gr.update(color_map={"参考": palette.signal}) for _ in charts)
 
     mode = gr.Textbox(visible=False)
-    demo.load(None, outputs=mode, js="() => document.body.classList.contains('dark') ? 'dark' : 'light'").then(
-        apply_palette, mode, [figure, *charts],
+    demo.load(
+        apply_palette, inputs=mode, outputs=[figure, *charts],
+        js="() => [document.body.classList.contains('dark') ? 'dark' : 'light']",
     )
 
 

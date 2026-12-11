@@ -23,9 +23,9 @@
 .gradio-container:has(.ashlar-header) { max-width: 100% !important; padding: 0 clamp(18px, calc(4.5vw - 13px), 40px) 32px !important; }
 @media (max-width: 700px) {
   .ashlar-title h1 { font-size: 25px; }
-  .ashlar-conversation { flex-direction: column; gap: 24px; }
-  .ashlar-conversation > div { width: 100%; }
-  .ashlar-session { order: 0; }
+  .gradio-container .ashlar-conversation { flex-direction: column; gap: 24px; }
+  .gradio-container .ashlar-conversation > div { width: 100%; }
+  .gradio-container .ashlar-session { order: 0; }
 }
 /* The standalone gallery already provides its own page gutters. */
 .gradio-container:has(.ashlar-header) > .main,
