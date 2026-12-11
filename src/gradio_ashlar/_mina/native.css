@@ -1,0 +1,256 @@
+/* 苍渊·白垣 / ABYSSUS · VALLUM — v1.1 locked tokens */
+.gradio-container {
+  --mi-av-abyss: #080a0d;
+  --mi-av-nocturne: #111820;
+  --mi-av-forged-blue: #273746;
+  --mi-av-startrace: #607d99;
+  --mi-av-first-light: #9fc4e2;
+  --mi-av-starleaf: #e7eef4;
+  --mi-av-pale-stone: #f8f7f2;
+  --mi-av-ivory: #eeece5;
+  --mi-av-patina-mist: #dce4e0;
+  --mi-av-verdigris-frost: #afc2bc;
+  --mi-av-rampart-shade: #637774;
+  --mi-av-ink-bone: #252a2a;
+  --mi-av-success: #6f8f83;
+  --mi-av-warning: #b09464;
+  --mi-av-danger: #a96f74;
+  --mi-av-info: #607d99;
+
+  --mi-av-radius-sm: 6px;
+  --mi-av-radius-md: 8px;
+  --mi-av-radius-lg: 12px;
+  --mi-av-space: 8px;
+  --mi-av-control-h: 40px;
+  --mi-av-transition: 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.dark .gradio-container, .gradio-container.dark {
+  --mi-bg-primary: #080a0d;
+  --mi-bg-secondary: #0b0f13;
+  --mi-surface: #111820;
+  --mi-surface-subtle: #151e27;
+  --mi-surface-raised: #1a2530;
+  --mi-selected: #1d2b37;
+  --mi-text-secondary-on-selected: #aab7c3;
+  --mi-hover: #16212a;
+  --mi-border: #273746;
+  --mi-border-strong: #3a5268;
+  --mi-text-primary: #e7eef4;
+  --mi-text-secondary: #aab7c3;
+  --mi-text-tertiary: #7c8b98;
+  --mi-accent: #9fc4e2;
+  --mi-accent-strong: #b4d2e9;
+  --mi-accent-muted: #607d99;
+  --mi-on-accent: #080a0d;
+  --mi-focus: #789fbe;
+  --mi-input-border: var(--mi-av-forged-blue);
+  --mi-input-border-focus: var(--mi-av-startrace);
+  --mi-slider-fill: var(--mi-accent-muted);
+  --mi-slider-track-color: var(--mi-border);
+  --mi-checkbox-fill: var(--mi-accent-muted);
+}
+
+.gradio-container {
+  --mi-bg-primary: #f8f7f2;
+  --mi-bg-secondary: #f3f1ea;
+  --mi-surface: #fcfbf8;
+  --mi-surface-subtle: #eeece5;
+  --mi-selected: #e3e9e5;
+  --mi-text-secondary-on-selected: #5d6662;
+  --mi-hover: #edf1ee;
+  --mi-border: #d8dcd7;
+  --mi-border-strong: #c7cdc8;
+  --mi-text-primary: #252a2a;
+  --mi-text-secondary: #656c69;
+  --mi-text-tertiary: #858d89;
+  --mi-accent: #afc2bc;
+  --mi-accent-strong: #5d706c;
+  --mi-accent-muted: #dce4e0;
+  --mi-on-accent: #252a2a;
+  --mi-focus: #78968f;
+  --mi-input-border: var(--mi-av-verdigris-frost);
+  --mi-input-border-focus: var(--mi-av-rampart-shade);
+  --mi-slider-fill: var(--mi-av-rampart-shade);
+  --mi-slider-track-color: var(--mi-av-verdigris-frost);
+  --mi-checkbox-fill: var(--mi-av-rampart-shade);
+}
+
+/* Theme values above mirror the locked Abyssus · Vallum v1.1 tokens. */
+.gradio-container {
+  --mi-primary-fill: var(--mi-text-primary);
+  --mi-primary-ink: var(--mi-bg-primary);
+  --mi-scroll-thumb: var(--mi-av-rampart-shade);
+}
+.dark .gradio-container, .gradio-container.dark {
+  --mi-primary-fill: var(--mi-accent);
+  --mi-primary-ink: var(--mi-on-accent);
+  --mi-scroll-thumb: var(--mi-av-startrace);
+}
+.gradio-container ::selection {
+  background: var(--mi-selected);
+  color: var(--mi-text-primary);
+}
+.gradio-container :is(button, a, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--mi-focus);
+  outline-offset: 2px;
+}
+.gradio-container button:is(.primary, .secondary),
+.gradio-container :is(.show_textbox_border .input-container > textarea[data-testid='textbox'], label > input[type='number'], .show_textbox_border .input-container > input:is([type='text'], [type='password'], [type='email'])) {
+  min-height: var(--mi-av-control-h, 40px);
+  border: 1px solid var(--mi-border);
+  border-radius: 6px;
+  background: transparent;
+  padding-block: clamp(0px, calc((var(--mi-av-control-h, 40px) - 1lh - 2px) / 2), 7px);
+  padding-inline: 14px;
+  color: var(--mi-text-primary);
+}
+.gradio-container button:is(.primary, .secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.gradio-container button:is(.primary, .secondary):hover:enabled {
+  background: var(--mi-hover);
+}
+.gradio-container button.primary {
+  background: var(--mi-primary-fill);
+  border-color: transparent;
+  color: var(--mi-primary-ink);
+}
+.gradio-container button.primary:hover:enabled {
+  background: var(--mi-primary-fill);
+  filter: brightness(0.93);
+}
+.gradio-container :is(.show_textbox_border .input-container > textarea[data-testid='textbox'], label > input[type='number'], .show_textbox_border .input-container > input:is([type='text'], [type='password'], [type='email']))::placeholder {
+  color: var(--mi-text-secondary);
+  opacity: 1;
+}
+.gradio-container :is(.show_textbox_border .input-container > textarea[data-testid='textbox'], label > input[type='number'], .show_textbox_border .input-container > input:is([type='text'], [type='password'], [type='email'])) {
+  max-width: 100%;
+  min-width: 0;
+}
+.gradio-container :is(.show_textbox_border .input-container > textarea[data-testid='textbox'], label > input[type='number'], .show_textbox_border .input-container > input:is([type='text'], [type='password'], [type='email'])):focus-visible {
+  outline-offset: 1px;
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']) {
+  appearance: none;
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  margin: 0;
+  border: 1px solid var(--mi-text-tertiary);
+  border-radius: 4px;
+  background: transparent;
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):hover:enabled:not(:checked, :indeterminate) {
+  background: var(--mi-hover);
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):is(:checked, :indeterminate) {
+  border-color: var(--mi-checkbox-fill);
+  background: var(--mi-checkbox-fill);
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):checked::before {
+  content: '';
+  width: 7px;
+  height: 4px;
+  border: solid var(--mi-bg-primary);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+  border-color: var(--mi-bg-primary) !important;
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):indeterminate::before {
+  content: '';
+  width: 7px;
+  height: 2px;
+  border: 0;
+  background: var(--mi-bg-primary);
+  transform: none;
+}
+.gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):enabled,
+.gradio-container input[type='range'][data-testid='range-input']:enabled {
+  cursor: pointer;
+}
+.gradio-container input[type='range'][data-testid='range-input'] {
+  --mi-slider-direction: to right;
+  --mi-slider-progress: var(--range_progress, 0%);
+  --mi-slider-track-size: 4px;
+  --mi-slider-thumb-size: 14px;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: var(--mi-av-control-h, 40px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.gradio-container input[type='range'][data-testid='range-input']:dir(rtl) {
+  --mi-slider-direction: to left;
+}
+.gradio-container input[type='range'][data-testid='range-input']::-webkit-slider-runnable-track {
+  height: var(--mi-slider-track-size);
+  border-radius: 4px;
+  background: linear-gradient(
+    var(--mi-slider-direction),
+    var(--mi-slider-fill) var(--mi-slider-progress),
+    var(--mi-slider-track-color) var(--mi-slider-progress)
+  );
+}
+.gradio-container input[type='range'][data-testid='range-input']::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--mi-slider-thumb-size);
+  height: var(--mi-slider-thumb-size);
+  margin-top: calc((var(--mi-slider-track-size) - var(--mi-slider-thumb-size)) / 2);
+  border: 0;
+  border-radius: 50%;
+  background: var(--mi-slider-fill);
+}
+.gradio-container input[type='range'][data-testid='range-input']::-moz-range-track {
+  height: var(--mi-slider-track-size);
+  border-radius: 4px;
+  background: var(--mi-slider-track-color);
+}
+.gradio-container input[type='range'][data-testid='range-input']::-moz-range-progress {
+  height: var(--mi-slider-track-size);
+  border-radius: 4px;
+  background: var(--mi-slider-fill);
+}
+.gradio-container input[type='range'][data-testid='range-input']::-moz-range-thumb {
+  width: var(--mi-slider-thumb-size);
+  height: var(--mi-slider-thumb-size);
+  border: 0;
+  border-radius: 50%;
+  background: var(--mi-slider-fill);
+}
+.gradio-container [role=tablist] button[role=tab] {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  min-height: 36px;
+  white-space: nowrap;
+  color: var(--mi-text-secondary);
+}
+.gradio-container [role=tablist] button[aria-selected=true] {
+  color: var(--mi-text-primary);
+}
+@media (forced-colors: active) {
+  .gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']) {
+    appearance: auto;
+  }
+  .gradio-container :is(input[type='checkbox'], .checkbox-label input[type='checkbox']):is(:checked, :indeterminate)::before {
+    content: none;
+  }
+  .gradio-container input[type='range'][data-testid='range-input'] {
+    appearance: auto;
+  }
+  .gradio-container input[type='range'][data-testid='range-input']::-webkit-slider-runnable-track { all: revert; }
+  .gradio-container input[type='range'][data-testid='range-input']::-webkit-slider-thumb { all: revert; }
+  .gradio-container input[type='range'][data-testid='range-input']::-moz-range-track { all: revert; }
+  .gradio-container input[type='range'][data-testid='range-input']::-moz-range-progress { all: revert; }
+  .gradio-container input[type='range'][data-testid='range-input']::-moz-range-thumb { all: revert; }
+}

@@ -1,16 +1,21 @@
 """Native Gradio component gallery. All sample data is generated locally."""
 
-from functools import partial
+from base64 import b64encode
+from importlib.resources import files
 from pathlib import Path
 import shutil
 import wave
 
 import gradio as gr
+from gradio.components.custom_html_components.audio_gallery import AudioGallery
+from gradio.components.custom_html_components.colored_checkbox_group import ColoredCheckboxGroup
 import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 
+from .catalog import SECTIONS, catalog_panel
 from .chat import chat_panel
+from .exhibits import feedback_panel, interface_examples, label_components, layout_panel
 from .palette import ABYSSUS, VALLUM, Palette
 
 
@@ -54,6 +59,7 @@ def signal_plot(palette: Palette):
 
 def dialogue_panel():
     gr.Markdown("# 多说话人转写", elem_classes="ashlar-title")
+    label_components("Dialogue")
     speakers = ["记录员", "工程师"]
     dialogue = gr.Dialogue(
         [{"speaker": speakers[0], "text": "先确认采样率。"}, {"speaker": speakers[1], "text": "参考录音为 16 kHz 单声道。"}],
@@ -70,25 +76,42 @@ def form_panel():
     gr.Markdown("# 采集表单", elem_classes="ashlar-title")
     with gr.Row():
         with gr.Column(min_width=230):
+            label_components("Textbox")
             name = gr.Textbox(label="样本名称", placeholder="例如：走廊环境音", elem_id="sample-name")
+            label_components("Dropdown")
             kind = gr.Dropdown(["室内", "室外", "设备"], value="室内", label="采样环境", elem_id="environment")
+            label_components("Number")
             count = gr.Number(label="片段数", value=2, precision=0, minimum=1)
+            label_components("Slider")
             gain = gr.Slider(-12, 12, value=0, label="增益（dB）", step=1)
         with gr.Column(min_width=230):
+            label_components("Radio")
             mode = gr.Radio(["单声道", "立体声"], value="单声道", label="通道")
+            label_components("CheckboxGroup")
             tags = gr.CheckboxGroup(["人声", "环境音", "瞬态"], value=["环境音"], label="标记")
+            label_components("Checkbox")
             keep = gr.Checkbox(label="保留原始记录", value=True)
             with gr.Row():
-                date = gr.DateTime(label="采集日期", include_time=False, type="string")
-                color = gr.ColorPicker(VALLUM.signal, label="标注颜色")
-    output = gr.JSON(label="已提交记录")
+                with gr.Column(min_width=230):
+                    label_components("DateTime")
+                    date = gr.DateTime(label="采集日期", include_time=False, type="string", elem_id="sample-date")
+                with gr.Column(min_width=230):
+                    label_components("ColorPicker")
+                    color = gr.ColorPicker(VALLUM.signal, label="标注颜色")
+    label_components("JSON")
+    output = gr.JSON({"样本名称": "走廊环境音", "片段数": 2}, label="已提交记录")
     fields = [name, kind, count, gain, mode, tags, keep, date, color]
+    label_components("ClearButton")
     with gr.Row():
         submit = gr.Button("保存记录", variant="primary")
         gr.ClearButton([*fields, output], value="清空")
 
+    label_components("ColoredCheckboxGroup")
+    ColoredCheckboxGroup(["人声", "环境音"], colors=[VALLUM.accent, VALLUM.signal],
+                         value=["环境音"], label="彩色标记")
+
     def save(title, *values):
-        if not title.strip():
+        if not title or not title.strip():
             raise gr.Error("请填写样本名称。")
         gr.Success("已保存本次记录。")
         return dict(zip([field.label for field in fields], (title, *values)))
@@ -116,6 +139,7 @@ ctx.stroke();
 
 def data_panel(directory: Path):
     gr.Markdown("# 采样记录", elem_classes="ashlar-title")
+    label_components("Dataframe")
     gr.Dataframe(
         headers=["样本编号", "环境", "通道", "采样率（Hz）", "时长（秒）", "格式", "备注"],
         value=[[f"AV-{i:03d}", "录音室", "单声道", 16000, 2, "PCM WAV", "本地参考音频"] for i in range(1, 7)],
@@ -123,12 +147,23 @@ def data_panel(directory: Path):
         column_widths=[130, 130, 130, 150, 130, 160, 230],
     )
     with gr.Row():
-        gr.Label({"环境音": 0.76, "人声": 0.24}, label="示例分布")
-        gr.HighlightedText([("声音", "环境"), ("逐渐消退", None)], color_map={"环境": VALLUM.focus}, label="标注")
+        with gr.Column(min_width=230):
+            label_components("Label")
+            gr.Label({"环境音": 0.76, "人声": 0.24}, label="示例分布")
+        with gr.Column(min_width=230):
+            label_components("HighlightedText")
+            gr.HighlightedText([("声音", "环境"), ("逐渐消退", None)], color_map={"环境": VALLUM.focus}, label="标注")
+    label_components("Dataset")
     gr.Dataset(components=["textbox", "number"], samples=[["参考音", 2], ["短片段", 1]], label="片段样例")
+    label_components("Code")
     gr.Code("rate = 16000\nduration = frames / rate", language="python", label="计算")
+    label_components("ParamViewer")
     gr.ParamViewer({"rate": {"type": "int", "description": "采样率，单位 Hz。", "default": "16000"}})
+    label_components("FileExplorer")
     gr.FileExplorer(root_dir=directory, height=164, label="演示素材")
+    label_components("Markdown")
+    gr.Markdown("**采样记录** · `PCM/WAV` · 16 kHz 单声道")
+    label_components("HTML")
     gr.HTML('<div class="ashlar-swatch">采样格式 · PCM / 16-bit</div>')
     gr.HTML('<canvas class="ashlar-canvas" width="400" height="100" aria-label="正弦波示意"></canvas>',
             js_on_load=CANVAS_JS)
@@ -140,8 +175,15 @@ def chart_panel(demo: gr.Blocks):
     charts = []
     with gr.Row():
         for cls in (gr.BarPlot, gr.LinePlot, gr.ScatterPlot):
-            charts.append(cls(frame, x="时间", y="幅度", color="序列", height=190,
-                              label=cls.__name__, min_width=230))
+            with gr.Column(min_width=230):
+                label_components(cls.__name__)
+                charts.append(cls(frame, x="时间", y="幅度", color="序列", height=190,
+                                  label=cls.__name__, min_width=230))
+    label_components("NativePlot")
+    payload = charts[1].postprocess(frame).model_dump()
+    charts.append(gr.components.NativePlot(payload, x="时间", y="幅度", color="序列",
+                                          label="原生绘图基类", height=190))
+    label_components("Plot")
     figure = gr.Plot(label="Matplotlib 波形", elem_id="figure")
 
     def apply_palette(value):
@@ -159,27 +201,50 @@ def media_panel(directory: Path):
     audio = str(directory / "reference.wav")
     original, detail = (str(directory / f"{name}.png") for name in ("waveform", "detail"))
     with gr.Row():
-        gr.Audio(audio, label="参考音频", type="filepath", interactive=True)
-        gr.File(audio, label="当前文件")
+        with gr.Column(min_width=230):
+            label_components("Audio")
+            gr.Audio(audio, label="参考音频", type="filepath", interactive=True)
+        with gr.Column(min_width=230):
+            label_components("File")
+            gr.File(audio, label="当前文件")
+    label_components("DownloadButton", "UploadButton")
     with gr.Row():
         download = gr.DownloadButton("下载 WAV", value=audio, size="md", elem_id="download-wav")
         upload = gr.UploadButton("选择其他 WAV", file_types=[".wav"], size="md")
         upload.upload(lambda path: path, upload, download)
     with gr.Row():
-        gr.Image(original, label="波形图", height=180)
-        gr.ImageSlider((original, detail), label="两种波形", height=180)
+        with gr.Column(min_width=230):
+            label_components("Image")
+            gr.Image(original, label="波形图", height=180)
+        with gr.Column(min_width=230):
+            label_components("ImageSlider")
+            gr.ImageSlider((original, detail), label="两种波形", height=180)
+    label_components("Gallery")
     gr.Gallery([(original, "全幅"), (detail, "细节")], label="图集", columns=2, height=210)
     with gr.Row():
-        gr.AnnotatedImage((original, [((120, 40, 240, 140), "片段")]),
-                          color_map={"片段": VALLUM.signal}, label="选段", height=240)
-        gr.ImageEditor(original, label="图像编辑", height=280, sources=["upload"])
+        with gr.Column(min_width=230):
+            label_components("AnnotatedImage")
+            gr.AnnotatedImage((original, [((120, 40, 240, 140), "片段")]),
+                              color_map={"片段": VALLUM.signal}, label="选段", height=240)
+        with gr.Column(min_width=230):
+            label_components("ImageEditor")
+            gr.ImageEditor(original, label="图像编辑", height=280, sources=["upload"])
     with gr.Row():
-        gr.Model3D(str(directory / "sample.obj"), label="模型预览", height=250, clear_color=(0, 0, 0, 0))
-        gr.Video(value=str(Path(__file__).with_name("sample.mp4")), label="视频片段", height=250)
+        with gr.Column(min_width=230):
+            label_components("Model3D")
+            gr.Model3D(str(directory / "sample.obj"), label="模型预览", height=250, clear_color=(0, 0, 0, 0))
+        with gr.Column(min_width=230):
+            label_components("Video")
+            gr.Video(value=str(Path(__file__).with_name("sample.mp4")), label="视频片段", height=250)
+
+    label_components("AudioGallery")
+    waveform = b64encode(Path(audio).read_bytes()).decode("ascii")
+    AudioGallery([f"data:audio/wav;base64,{waveform}"], labels=["参考音频"], columns=1)
 
 
 def workflow_panel():
     gr.Markdown("# 文本处理流程", elem_classes="ashlar-title")
+    label_components("Walkthrough", "Step")
     with gr.Walkthrough(selected=0) as steps:
         with gr.Step("输入", id=0):
             text = gr.Textbox(label="待分析文本", value="参考信号来自本地录音。")
@@ -194,57 +259,101 @@ def workflow_panel():
         return {"字符": len(value), "行": len(value.splitlines())}, gr.Walkthrough(selected=1)
     run.click(analyze, text, [result, steps])
     back.click(lambda: gr.Walkthrough(selected=0), outputs=steps)
-    with gr.Accordion("步骤排序", open=False):
-        with gr.Draggable():
-            gr.Markdown("采集")
-            gr.Markdown("分析")
-            gr.Markdown("归档")
-    with gr.Group():
-        with gr.Row():
-            for label, fn in [("信息", gr.Info), ("成功", gr.Success), ("警告", gr.Warning)]:
-                btn = gr.Button(label)
-                btn.click(partial(fn, label))
+    label_components("Draggable")
+    with gr.Draggable():
+        gr.Markdown("采集")
+        gr.Markdown("分析")
+        gr.Markdown("归档")
 
 
 def preset_panel(directory: Path):
     gr.Markdown("# 组件预设", elem_classes="ashlar-title")
+    label_components("TextArea")
     text = gr.TextArea(label="文本摘录", lines=2)
+    label_components("Examples")
     gr.Examples([["请记录采样环境。"], ["提取片段信息。"]], inputs=text, cache_examples=False)
+    label_components("Files")
     gr.Files([str(directory / "reference.wav")], label="文件列表")
-    with gr.Accordion("媒体预设", open=False):
-        gr.PlayableVideo(str(Path(__file__).with_name("sample.mp4")), label="视频")
-        gr.Microphone(label="录音")
-        for editor in (gr.ImageMask, gr.Sketchpad, gr.Paint):
-            editor(label=editor.__name__, height=190)
-    with gr.Accordion("数据预设", open=False):
-        for table in (gr.Matrix, gr.Numpy, gr.List):
-            table([[1, 2], [3, 4]], label=table.__name__)
-    gr.DeepLinkButton("复制页面链接")
+    label_components("PlayableVideo")
+    gr.PlayableVideo(str(Path(__file__).with_name("sample.mp4")), label="视频")
+    label_components("Microphone")
+    gr.Microphone(label="录音")
+    for editor in (gr.ImageMask, gr.Sketchpad, gr.Paint):
+        label_components(editor.__name__)
+        editor(str(directory / "waveform.png"), label=editor.__name__, height=190)
+    for table in (gr.Matrix, gr.Numpy, gr.List):
+        label_components(table.__name__)
+        table([[1, 2], [3, 4]], label=table.__name__)
+
+
+def gallery_head():
+    assets = files("gradio_ashlar").joinpath("_mina")
+    styles = assets.joinpath("gallery.css").read_text(encoding="utf-8")
+    styles += "\n" + files("gradio_ashlar").joinpath("gallery.css").read_text(encoding="utf-8")
+    script = assets.joinpath("gallery.js").read_text(encoding="utf-8")
+    return f"<style>{styles}</style><script>{script}</script>"
+
+
+def gallery_header(section: str = ""):
+    gr.HTML(
+        f'<ashlar-mina-header data-section="{section}"></ashlar-mina-header>',
+        apply_default_css=False,
+        elem_classes=["ashlar-header", "ashlar-show-navbar"] if section == "layout" else "ashlar-header",
+        js_on_load=None,
+    )
+
+
+def conversation_panel(directory: Path):
+    label_components("Chatbot", "MultimodalTextbox")
+    chat_panel(directory / "reference.wav")
+    dialogue_panel()
+
+
+def apps_panel(apps):
+    label_components("Blocks", "Interface", "ChatInterface", "TabbedInterface")
+    apps.render()
 
 
 def build_gallery(directory: Path) -> gr.Blocks:
     sample_files(directory)
+    apps = interface_examples()
+    workflow = build_workflow(directory)
     with gr.Blocks(title="Ashlar for Gradio", analytics_enabled=False) as demo:
-        gr.HTML('<header class="ashlar-header"><strong>Ashlar for Gradio</strong>'
-                '<nav aria-label="主题"><a href="?__theme=light">白垣</a>'
-                '<a href="?__theme=dark">苍渊</a></nav></header>')
-        with gr.Tabs(elem_id="exhibits"):
-            with gr.Tab("对话"):
-                chat_panel(directory / "reference.wav")
-            with gr.Tab("转写"):
-                dialogue_panel()
-            with gr.Tab("表单"):
-                form_panel()
-            with gr.Tab("数据"):
-                data_panel(directory)
-            with gr.Tab("图表"):
-                chart_panel(demo)
-            with gr.Tab("媒体"):
-                media_panel(directory)
-            with gr.Tab("工作流"):
-                workflow_panel()
-            with gr.Tab("预设"):
-                preset_panel(directory)
+        gallery_header()
+        with gr.Column(elem_id="exhibits", min_width=0):
+            catalog_panel()
+
+    def layout():
+        layout_panel()
+        workflow_panel()
+
+    def canvas():
+        label_components("Workflow", "WorkflowCanvas")
+        workflow.render()
+
+    panels = {
+        "forms": form_panel,
+        "conversation": lambda: conversation_panel(directory),
+        "data": lambda: data_panel(directory),
+        "charts": lambda: chart_panel(demo),
+        "media": lambda: media_panel(directory),
+        "layout": layout,
+        "feedback": feedback_panel,
+        "apps": lambda: apps_panel(apps),
+        "workflow": canvas,
+        "presets": lambda: preset_panel(directory),
+    }
+    for section, (title, _) in SECTIONS.items():
+        with demo.route(title, section):
+            if section == "layout":
+                gr.Navbar(main_page_name="组件索引")
+                with gr.Sidebar(label="采样侧栏", open=False, elem_id="sample-sidebar"):
+                    gr.Markdown("采样侧栏 · 参考音频")
+            gallery_header(section)
+            with gr.Column(elem_id="exhibits", min_width=0):
+                if section in {"layout", "feedback", "apps", "workflow"}:
+                    gr.Markdown(f"# {title}", elem_classes="ashlar-title")
+                panels[section]()
     return demo.queue(default_concurrency_limit=1)
 
 

@@ -103,7 +103,7 @@ def chat_panel(sample_audio: Path):
             again = gr.Button("重新生成", visible=False, elem_id="retry")
         with gr.Column(scale=1, min_width=0, elem_classes="ashlar-session"):
             gr.Markdown("## 会话", elem_classes="ashlar-section")
-            audio = gr.Button("载入录音样本", variant="primary", size="md", elem_id="load-recording")
+            audio = gr.Button("载入录音样本", variant="secondary", size="md", elem_id="load-recording")
             audio.click(lambda: {"text": "读取这段录音的时长与采样率。", "files": [str(sample_audio)]},
                         outputs=box, queue=False)
             failure = gr.Checkbox(label="下一次生成演示失败与重试", elem_id="fault")

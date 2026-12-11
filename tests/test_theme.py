@@ -17,5 +17,9 @@ def test_native_theme_and_packaged_css():
     assert theme.button_primary_text_color_dark == ABYSSUS.on_action
     assert theme.button_primary_background_fill == VALLUM.action
     assert theme.button_primary_background_fill_dark == ABYSSUS.action
-    assert ".gradio-container" in options["css"]
+    assert options["css"] == ""
+    css = theme._get_theme_css()
+    assert ".progress-bar-wrap" in css
+    assert "[role=tablist]" in css
+    assert ".ashlar-catalog" not in css
     assert ashlar_launch_options()["theme"] is not theme
